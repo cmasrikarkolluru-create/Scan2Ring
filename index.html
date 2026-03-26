@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan2Ring PoC Emulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- QR Code Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-header">
+        <h1>Scan2Ring</h1>
+        <p>Local WebRTC Proof of Concept</p>
+    </div>
+    <div class="emulator-container">
+        <!-- Visitor Perspective Simulator -->
+        <div class="device-mockup visitor-device">
+            <div class="device-header">
+                <h3>Visitor Device</h3>
+                <span class="badge status-badge" id="visitorStatus">Idle</span>
+            </div>
+            <div class="device-body" id="visitorScreen">
+                <div class="initial-view visitor-view" id="visitorInitial">
+                    <div class="scan-anim-wrapper">
+                        <div class="qr-mock"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                    <h2>Front Door</h2>
+                    <p>No app required. The homeowner will see you.</p>
+                    <button class="primary-btn pulse" id="startScanBtn">Tap to Scan QR</button>
+                </div>
+                <!-- Video Call View -->
+                <div class="call-view hidden" id="visitorCallView">
+                    <video id="visitorLocalVideo" autoplay muted playsinline class="video-preview"></video>
+                    <div class="call-overlay">
+                        <h2 class="connecting-text" id="visitorConnectingMsg">Ringing...</h2>
+                        <div class="call-controls">
+                            <button class="danger-btn icon-btn" id="visitorEndBtn"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12,9c-1.6,0-3.15,0.25-4.6,0.72v3.1c0,0.39-0.23,0.74-0.56,0.9C5.51,14.33,4.3,15.11,3.22,16.03C2.96,16.27,2.6,16.28,2.34,16.03 L0.21,13.88C-0.07,13.6-0.07,13.14,0.22,12.87C3.39,9.97,7.5,8.1,12,8.1s8.61,1.87,11.78,4.77c0.29,0.27,0.29,0.73,0.01,1.01 l-2.13,2.15c-0.26,0.25-0.62,0.24-0.88,0.01C19.7,15.11,18.49,14.33,17.16,13.72C16.83,13.57,16.6,13.22,16.6,12.83v-3.1 C15.15,9.25,13.6,9,12,9z"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Homeowner Perspective Simulator -->
+        <div class="device-mockup homeowner-device">
+            <div class="device-header">
+                <h3>Homeowner Dashboard</h3>
+                <span class="badge status-badge" id="homeownerStatus">Available</span>
+            </div>
+            <div class="device-body" id="homeownerScreen">
+                <div class="dashboard-view" id="homeownerDashboard">
+                    
+                    <!-- NEW QR Code Generator -->
+                    <div class="glass qr-card">
+                        <h3>Your Secure Door Code</h3>
+                        <div id="qrcode-container" class="qr-box"></div>
+                        <p class="tiny-text">Place this near your door. A new secure hash is embedded.</p>
+                        <button class="primary-btn outline" id="exportQrBtn" style="margin-top: 10px;">Export to Print</button>
+                    </div>
+                    
+                    <div class="incoming-call-alert hidden glass-alert" id="incomingAlert">
+                        <div class="calling-indicator">
+                            <div class="ring-circle"></div>
+                            <div class="bell">🔔</div>
+                        </div>
+                        <h3>Visitor at Front Door</h3>
+                        <p>Incoming video call...</p>
+                        <div class="action-row">
+                            <button class="success-btn" id="acceptBtn">Accept</button>
+                            <button class="danger-btn outline" id="declineBtn">Decline</button>
+                        </div>
+                    </div>
+
+                    <!-- NEW Call Logs History -->
+                    <div class="history-card glass">
+                        <h3>Call Logs</h3>
+                        <ul id="callLogList" class="log-list">
+                            <li class="empty-log">No scans yet. logs will appear here.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- WebRTC Viewer -->
+                <div class="call-view hidden" id="homeownerCallView">
+                    <video id="homeownerRemoteVideo" autoplay playsinline class="video-preview remote"></video>
+                    <div class="call-overlay">
+                        <div class="connection-info">
+                            <!-- NEW Recording Indicator -->
+                            <div class="status-indicator live blink" id="recordingIndicator"></div>
+                            <span id="recordingText">Recording Video to Drive...</span>
+                        </div>
+                        <div class="call-controls bottom">
+                            <button class="danger-btn" id="homeownerEndBtn">End Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
